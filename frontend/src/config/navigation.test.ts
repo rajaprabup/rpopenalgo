@@ -17,7 +17,7 @@ describe('Navigation Config', () => {
       expect(labels).toContain('Tools')
       expect(labels).toContain('Orderbook')
       expect(labels).toContain('Positions')
-      expect(labels).toContain('Strategy')
+      expect(labels).toContain('Python Strategies')
     })
 
     it('all items have required properties', () => {
@@ -66,6 +66,7 @@ describe('Navigation Config', () => {
       expect(labels).toContain('Profile')
       expect(labels).toContain('API Key')
       expect(labels).toContain('Holdings')
+      expect(labels).toContain('Strategy')
     })
   })
 
@@ -87,6 +88,14 @@ describe('Navigation Config', () => {
       expect(isActiveRoute('/strategy/new', '/strategy')).toBe(true)
       expect(isActiveRoute('/strategy/123', '/strategy')).toBe(true)
       expect(isActiveRoute('/strategy/123/configure', '/strategy')).toBe(true)
+    })
+
+    it('handles /python route with prefix matching', () => {
+      // Python route should match nested pages
+      expect(isActiveRoute('/python', '/python')).toBe(true)
+      expect(isActiveRoute('/python/new', '/python')).toBe(true)
+      expect(isActiveRoute('/python/123/edit', '/python')).toBe(true)
+      expect(isActiveRoute('/python/123/logs', '/python')).toBe(true)
     })
 
     it('does not prefix match non-strategy routes', () => {

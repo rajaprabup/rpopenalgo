@@ -37,7 +37,7 @@ export const navItems: NavItem[] = [
   { href: '/positions', label: 'Positions', icon: TrendingUp },
   { href: '/action-center', label: 'Action Center', icon: Bell },
   { href: '/platforms', label: 'Platforms', icon: Layers },
-  { href: '/strategy', label: 'Strategy', icon: Code2 },
+  { href: '/python', label: 'Python Strategies', icon: Code2 },
   { href: '/logs', label: 'Logs', icon: FileBarChart },
   { href: '/tools', label: 'Tools', icon: Wrench },
 ]
@@ -48,7 +48,7 @@ export const bottomNavItems: NavItem[] = [
   { href: '/orderbook', label: 'Orderbook', icon: ClipboardList },
   { href: '/tradebook', label: 'Tradebook', icon: FileText },
   { href: '/positions', label: 'Positions', icon: TrendingUp },
-  { href: '/strategy', label: 'Strategy', icon: Code2 },
+  { href: '/python', label: 'Python Strategies', icon: Code2 },
 ]
 
 // Paths in bottom nav (for filtering mobile sheet items)
@@ -65,7 +65,7 @@ export const profileMenuItems: NavItem[] = [
   { href: '/telegram', label: 'Telegram Bot', icon: MessageSquare },
   { href: '/holdings', label: 'Holdings', icon: ClipboardList },
   { href: '/flow', label: 'Flow Editor', icon: Workflow },
-  { href: '/python', label: 'Python Strategies', icon: Code2 },
+  { href: '/strategy', label: 'Strategy', icon: Code2 },
   { href: '/pnl-tracker', label: 'PnL Tracker', icon: BarChart3 },
   { href: '/historify', label: 'Historify', icon: Database },
   { href: '/search/token', label: 'Search', icon: Search },
@@ -80,10 +80,10 @@ export const externalLinks = {
 }
 
 // Shared utility to check if a route is active
-// Uses startsWith for routes with nested pages (like /strategy/*)
+// Uses startsWith for routes with nested pages (like /strategy/* and /python/*)
 export function isActiveRoute(pathname: string, href: string): boolean {
-  if (href === '/strategy') {
-    return pathname.startsWith('/strategy')
+  if (href === '/strategy' || href === '/python') {
+    return pathname.startsWith(href)
   }
   return pathname === href
 }
